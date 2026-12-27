@@ -18,7 +18,7 @@ commands:
           command: npm run check
       - run:
           name: Measure the code coverage
-          command: '$(npm bin)/codecov'
+          command: npx codecov
       - save-npm-cache
   save-npm-cache:
     steps:
@@ -38,10 +38,45 @@ jobs:
       - image: node:14
     steps:
       - test-nodejs
+  node-v16:
+    docker:
+      - image: node:16
+    steps:
+      - test-nodejs
+  node-v18:
+    docker:
+      - image: node:18
+    steps:
+      - test-nodejs
+  node-v20:
+    docker:
+      - image: node:20
+    steps:
+      - test-nodejs
+  node-v22:
+    docker:
+      - image: node:22
+    steps:
+      - test-nodejs
+  node-v24:
+    docker:
+      - image: node:24
+    steps:
+      - test-nodejs
+  node-v26:
+    docker:
+      - image: node:26
+    steps:
+      - test-nodejs
 
 workflows:
   node-multi-build:
     jobs:
       - node-v12
       - node-v14
-
+      - node-v16
+      - node-v18
+      - node-v20
+      - node-v22
+      - node-v24
+      - node-v26
