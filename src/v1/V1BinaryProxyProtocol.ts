@@ -64,11 +64,12 @@ export class V1BinaryProxyProtocol {
 /**
  * V1BinaryProxyProtocolParseError is an error class that is raised on parsing error occurs.
  */
-export class V1BinaryProxyProtocolParseError implements Error {
-  public readonly name: string;
-
-  public constructor(public readonly message: string) {
-    this.name = this.constructor.name;
+export class V1BinaryProxyProtocolParseError extends Error {
+  public constructor(message: string) {
+    super(message);
+    // restores the prototype chain; it is broken by extending Error when the compile target is ES5.
+    Object.setPrototypeOf(this, V1BinaryProxyProtocolParseError.prototype);
+    this.name = 'V1BinaryProxyProtocolParseError';
   }
 }
 

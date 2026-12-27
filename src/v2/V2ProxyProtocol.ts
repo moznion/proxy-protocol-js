@@ -9,11 +9,12 @@ import { UnspecProxyAddress } from './proxy_address/UnspecProxyAddress';
 /**
  * V2ProxyProtocolParseError is an error class that is raised on parsing error occurs.
  */
-export class V2ProxyProtocolParseError implements Error {
-  public readonly name: string;
-
-  public constructor(public readonly message: string) {
-    this.name = this.constructor.name;
+export class V2ProxyProtocolParseError extends Error {
+  public constructor(message: string) {
+    super(message);
+    // restores the prototype chain; it is broken by extending Error when the compile target is ES5.
+    Object.setPrototypeOf(this, V2ProxyProtocolParseError.prototype);
+    this.name = 'V2ProxyProtocolParseError';
   }
 }
 

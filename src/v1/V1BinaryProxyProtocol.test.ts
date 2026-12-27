@@ -147,3 +147,16 @@ test('unexpected termination', () => {
     V1BinaryProxyProtocol.parse(protocolBuf);
   }).toThrowError(new V1BinaryProxyProtocolParseError('protocol payload has been terminated unexpectedly'));
 });
+
+test('V1BinaryProxyProtocolParseError should be an instance of Error', () => {
+  try {
+    V1BinaryProxyProtocol.parse(Buffer.from('__INVALID__', 'utf8'));
+  } catch (e) {
+    expect(e).toBeInstanceOf(Error);
+    expect(e).toBeInstanceOf(V1BinaryProxyProtocolParseError);
+    expect((e as Error).name).toBe('V1BinaryProxyProtocolParseError');
+    expect(typeof (e as Error).stack).toBe('string');
+    return;
+  }
+  throw new Error('parse must throw an error');
+});

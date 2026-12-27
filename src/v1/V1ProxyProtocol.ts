@@ -4,11 +4,12 @@ import { Peer } from './Peer';
 /**
  * V1ProxyProtocolParseError is an error class that is raised on parsing error occurs.
  */
-export class V1ProxyProtocolParseError implements Error {
-  public readonly name: string;
-
-  public constructor(public readonly message: string) {
-    this.name = this.constructor.name;
+export class V1ProxyProtocolParseError extends Error {
+  public constructor(message: string) {
+    super(message);
+    // restores the prototype chain; it is broken by extending Error when the compile target is ES5.
+    Object.setPrototypeOf(this, V1ProxyProtocolParseError.prototype);
+    this.name = 'V1ProxyProtocolParseError';
   }
 }
 

@@ -742,3 +742,16 @@ test("should fail parsing when specified length and address family's length are 
     V2ProxyProtocol.parse(bin);
   }).toThrowError(new V2ProxyProtocolParseError("given specified length is shorter than address family's length"));
 });
+
+test('V2ProxyProtocolParseError should be an instance of Error', () => {
+  try {
+    V2ProxyProtocol.parse(new Uint8Array([0x00]));
+  } catch (e) {
+    expect(e).toBeInstanceOf(Error);
+    expect(e).toBeInstanceOf(V2ProxyProtocolParseError);
+    expect((e as Error).name).toBe('V2ProxyProtocolParseError');
+    expect(typeof (e as Error).stack).toBe('string');
+    return;
+  }
+  throw new Error('parse must throw an error');
+});

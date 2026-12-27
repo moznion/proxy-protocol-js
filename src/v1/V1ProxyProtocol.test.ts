@@ -45,3 +45,16 @@ test('should fail to parse V1 PROXY protocol without data', async () => {
     V1ProxyProtocol.parse('__INVALID__');
   }).toThrowError(new V1ProxyProtocolParseError("given data isn't suitable for V1 PROXY protocols definition"));
 });
+
+test('V1ProxyProtocolParseError should be an instance of Error', async () => {
+  try {
+    V1ProxyProtocol.parse('__INVALID__');
+  } catch (e) {
+    expect(e).toBeInstanceOf(Error);
+    expect(e).toBeInstanceOf(V1ProxyProtocolParseError);
+    expect((e as Error).name).toBe('V1ProxyProtocolParseError');
+    expect(typeof (e as Error).stack).toBe('string');
+    return;
+  }
+  throw new Error('parse must throw an error');
+});
