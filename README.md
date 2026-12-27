@@ -12,14 +12,14 @@ Features
   - identifying the PROXY protocol version
 - Supports both of the version: V1 and V2 protocol
 - Also supports TypeScript
-- It doesn't requre the extra dependencies
+- It doesn't require the extra dependencies
 
 Usage
 --
 
 See also [examples](./example) and TSDoc.
 
-### Build (and identity the protocol version)
+### Build (and identify the protocol version)
 
 #### V1 protocol
 
@@ -36,7 +36,7 @@ const protocolText = new proxyProtocol.V1ProxyProtocol(
 console.log(protocolText); // => PROXY TCP4 127.0.0.1 192.0.2.1 12345 54321\r\n
 
 const identifiedProtocolVersion = proxyProtocol.ProxyProtocolIdentifier.identify(protocolText);
-console.log(identifiedProtocolVersion); // => proxyProtocol.ProxyProtocolVersion.V1 (= 0xx10)
+console.log(identifiedProtocolVersion); // => proxyProtocol.ProxyProtocolVersion.V1 (= 0x10)
 ```
 
 #### V2 protocol
@@ -65,15 +65,15 @@ console.log(identifiedProtocolVersion); // => proxyProtocol.ProxyProtocolVersion
 #### V1 protocol
 
 ```JavaScript
-const proxyProtocol = require('proxy-protocol');
+const proxyProtocol = require('proxy-protocol-js');
 
 const protocolText = 'PROXY TCP4 127.0.0.1 192.0.2.1 12345 54321\r\n';
 const proto = proxyProtocol.V1ProxyProtocol.parse(protocolText);
 console.log(proto);
 // => V1ProxyProtocol {
 //      inetProtocol: 'TCP4',
-//      source: Host { ipAddress: '127.0.0.1', port: 12345 },
-//      destination: Host { ipAddress: '192.0.2.1', port: 54321 },
+//      source: Peer { ipAddress: '127.0.0.1', port: 12345 },
+//      destination: Peer { ipAddress: '192.0.2.1', port: 54321 },
 //      data: '' }
 ```
 
@@ -112,6 +112,11 @@ Fastest is proxy-protocol-js.parse
 (moreover, `proxy-protocol-js`'s benchmark contains unnecessary dummy codes for fairness)
 
 This benchmark run on the node v10.15.3 and the code is [here](./bench).
+
+Security
+--
+
+See [SECURITY.md](./SECURITY.md) for how to report a vulnerability.
 
 Author
 --
