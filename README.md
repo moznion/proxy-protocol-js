@@ -1,4 +1,4 @@
-proxy-protocol-js [![CI](https://github.com/moznion/proxy-protocol-js/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/moznion/proxy-protocol-js/actions/workflows/ci.yml) [![codecov](https://codecov.io/gh/moznion/proxy-protocol-js/branch/master/graph/badge.svg)](https://codecov.io/gh/moznion/proxy-protocol-js) [![NPM](https://nodei.co/npm/proxy-protocol-js.png?compact=true)](https://nodei.co/npm/proxy-protocol-js/)
+proxy-protocol-js [![CI](https://github.com/moznion/proxy-protocol-js/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/moznion/proxy-protocol-js/actions/workflows/ci.yml) [![NPM](https://nodei.co/npm/proxy-protocol-js.png?compact=true)](https://nodei.co/npm/proxy-protocol-js/)
 ==
 
 A [PROXY protocol](http://www.haproxy.org/download/1.8/doc/proxy-protocol.txt) builder and parser for JavaScript.
